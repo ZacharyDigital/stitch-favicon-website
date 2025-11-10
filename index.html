@@ -1,301 +1,572 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AI Favicon Generator</title>
+<title>Domain Query Results</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
 <script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "primary": "#7f13ec",
-              "background-light": "#f7f6f8",
-              "background-dark": "#191022",
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "success-green": "#28A745",
+                        "error-red": "#DC3545",
+                        "neutral-gray": "#6C757D",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                },
             },
-            fontFamily: {
-              "display": ["Space Grotesk", "sans-serif"]
-            },
-            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-          },
-        },
-      }
+        };
     </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            font-size: 24px;
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
         }
-    </style>
+    </script>
 </head>
-<body class="bg-background-light font-display">
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111318] dark:text-gray-200">
 <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
 <div class="layout-container flex h-full grow flex-col">
-<div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
-<div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
-<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 px-4 sm:px-10 py-3">
-<div class="flex items-center gap-4 text-background-dark">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 px-6 md:px-10 py-3 bg-white dark:bg-background-dark sticky top-0 z-10">
+<div class="flex items-center gap-4">
 <div class="size-6 text-primary">
-<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"></path>
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
 </svg>
 </div>
-<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-background-dark">AI Favicon</h2>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">DomainFinder AI</h2>
 </div>
-<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="hidden md:flex flex-1 justify-center gap-8">
 <div class="flex items-center gap-9">
-<a class="text-sm font-medium leading-normal text-slate-700 hover:text-primary" href="#">Generate</a>
-<a class="text-sm font-medium leading-normal text-slate-700 hover:text-primary" href="#">Examples</a>
-<a class="text-sm font-medium leading-normal text-slate-700 hover:text-primary" href="#">Pricing</a>
-<a class="text-sm font-medium leading-normal text-slate-700 hover:text-primary" href="#">About</a>
+<a class="text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Domains</a>
+<a class="text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">AI Generator</a>
+<a class="text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Pricing</a>
+<a class="text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="#">Support</a>
 </div>
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+</div>
+<div class="flex items-center gap-2">
+<button class="hidden sm:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 dark:bg-gray-800 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Log In</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
 <span class="truncate">Sign Up</span>
 </button>
 </div>
 </header>
-<main class="flex flex-col gap-10 md:gap-16">
-<section class="mt-10 md:mt-20">
-<div class="@container">
-<div class="flex flex-col gap-6 px-4 py-10 @[864px]:flex-row @[864px]:items-center">
-<div class="flex flex-col gap-6 @[480px]:gap-8 @[864px]:justify-center @[864px]:w-1/2">
-<div class="flex flex-col gap-2 text-left">
-<h1 class="text-background-dark text-4xl font-bold leading-tight tracking-[-0.033em] @[480px]:text-5xl">Create the Perfect Favicon with AI</h1>
-<h2 class="text-slate-600 text-base font-normal leading-normal">Describe your brand in words, and let our AI design a unique and memorable favicon for you in seconds.</h2>
+<main class="flex flex-1 justify-center py-5 sm:py-10 px-4">
+<div class="layout-content-container flex flex-col max-w-5xl flex-1 gap-8">
+<div class="flex flex-col gap-4">
+<h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-center dark:text-white">Find Your Perfect Domain</h1>
+<div class="px-0 py-3 max-w-2xl mx-auto w-full">
+<label class="flex flex-col min-w-40 h-14 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-neutral-gray dark:text-gray-400 flex bg-white dark:bg-gray-800 items-center justify-center pl-4 rounded-l-xl border-y border-l border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined">search</span>
 </div>
-<label class="flex flex-col min-w-40 h-14 w-full max-w-[480px] @[480px]:h-16">
-<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
-<div class="text-slate-500 flex bg-white border border-slate-300 items-center justify-center pl-4 rounded-l-lg border-r-0"><span class="material-symbols-outlined !text-[20px]">search</span></div>
-<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-none text-background-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border-y border-slate-300 bg-white h-full placeholder:text-slate-500 px-4 text-sm font-normal leading-normal @[480px]:text-base" placeholder="e.g., 'A brain made of circuits'" value=""/>
-<div class="flex items-center justify-center rounded-r-lg border-l-0 bg-white pr-2 border border-slate-300">
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors @[480px]:text-base">
-<span class="truncate">Generate</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-none text-base font-normal leading-normal text-[#111318] dark:text-white focus:outline-0 focus:ring-0 border-y border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 h-full placeholder:text-neutral-gray" value="example"/>
+<button class="flex items-center justify-center rounded-r-xl border-y border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 group hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-neutral-gray dark:text-gray-400 group-hover:text-primary">arrow_forward</span>
 </button>
-</div>
 </div>
 </label>
 </div>
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg @[864px]:w-1/2" data-alt="A vibrant, abstract grid of AI-generated favicon examples showcasing a variety of styles and colors." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCacaHv3Pn_CK8qBS8inupyx9hOE6qW04Lo5UFmjbFDNtD1ESMCECJ3b7hQ9wZJ0cuXTpFwVrwhJ0do0x5MgCPuuAwaZ_I9zC4DogLafgK8bbDjNrNWN_c3WfoYEdb23RhNcbrg8UnymcumI-6gPw9tl_1zZjnwaIWM3VThfR_eQZgjtihQRaPxPGQEHlN1WputqLFWrScciHvXva7VtxD0Ai4Eqoi4tkw9jd6mZ7Hx19EiwE1AD0xkNDu4awTUWvDXsqLKtphtSd8");'></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 p-6 flex flex-col gap-4 md:col-span-1">
+<h3 class="text-lg font-bold dark:text-white">Related Keywords</h3>
+<div class="flex flex-wrap gap-2">
+<a class="text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-primary/20 hover:text-primary dark:hover:text-primary rounded-full px-3 py-1 transition-colors" href="#">sample</a>
+<a class="text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-primary/20 hover:text-primary dark:hover:text-primary rounded-full px-3 py-1 transition-colors" href="#">demo</a>
+<a class="text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-primary/20 hover:text-primary dark:hover:text-primary rounded-full px-3 py-1 transition-colors" href="#">template</a>
+<a class="text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-primary/20 hover:text-primary dark:hover:text-primary rounded-full px-3 py-1 transition-colors" href="#">business example</a>
+<a class="text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-primary/20 hover:text-primary dark:hover:text-primary rounded-full px-3 py-1 transition-colors" href="#">example corp</a>
 </div>
 </div>
-</section>
-<section>
-<h2 class="text-background-dark text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">See What's Possible</h2>
-<div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a stylized fox" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnaj51IfIw20RDzr2FITXJRZ9egDTHXsB5oLJXS8mK0CLipnbHgJvXHPoAJn1Lq-vo7yqN3NF8vWuydFygDP3MdXSnv2MczVrAmUOVveMuoGu7DpgtXcC1rLDAaJtdm3b6E3ezsM6W8f_VTjFuzOXyx3HCpiBFU5ARPIeJfWwz4fC7FY0wJn91P0wZkTqyx7bU0CJ_2imwTbZSkK-BgJKYoqOrzEbBGfQfZOrWh2RMq19vv2DNODW0VkKzz1wH_Gmkq5PXnLvY_CE");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a geometric mountain peak" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqx5tKBIAXHZMh74lXmnCb664pp-Yk6aZLBqdR6kShTDkRFwk5Y75lGrNS0457yKyHDA5dA_XAP-ZFEOW0LKhKvMOGgaNJC7hYsnNfjNqW0FgcZwUwTzi04Ds66WPcfVChHkrAwdQTIUavfD__s2ermU3mXw8ir17KD_tD-cb59qivqQlGL-CU8jRxkzFfwVir3DhrygQhslWqu8diL42_Bgl6hm1oxZx2b9uWuDtmArEj0RpQCsgNZ8PlDvWmJ7DF7FaRke1wguo");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a minimalist wave icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5iO5KQuYq5eXvTPWVK75j9tPNtWnBSGMLodCJVNQebSyto--OqM1FnlYLUYQweytB_WPFE982UNLYq0x7czQCs3pZ0TT9N0SlSYLLZU9qgoG-Z7xwlsy51HPhSZ8gvGv2LbJCfs5huSfc9jIVKqSa-QpLPahTDez-OiKTjBaVhLHKOyOLiSqTwUIr2PCW8r9qouDKjZXBWmbb8QA9dJRFQ5kGq98XvXpqX02aWtCWBUfEmwUm01ooHQmgDuV7hTIMULlhnOV1UlM");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a circuit board pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcT0u-gkeLKhyNC6YEojp2yX3RfPNwWg2rL7MpYjwfXxzP_AkZLB_Lu4nxjAiVaoMLBjTKwg75lqcXdZBRF5fbsjEhoBSeeHsPUy4iI1ovF3f3xltNwH0mZptdreRqoHIvls2aDoj93iDrs2GfUoXTvxq6qr9d1-8bplZIAquT_BexByXkcWvsSqmvZULWfTN0RvEEm1hId7rsNTqRfrAY7iQFYMzbeFqt_B9lnC_1Bqu-WAIiGQ6Ug_z8YP7voba3Ae0Hzkc05fM");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a pixelated heart" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAYZ1Qj1cr5MJ9Tt3ipfRRQbc1z1hnTAoVudTToBPwX6cEXeeQNF4I1h2gCQ_ieFnjmLrqpDm5FzE0034RYmInHX2Zk7QSu5Uho4WxAMa6KI5BcBA8MLdkgDWJiIQ6iid_SrOEH0GBXMxy4Br5NRon6szHMraz5MJ6tA76kgdwq2481NgSeN1kAmWwVogvFzTAtvsw0c1xu2zg7-4ijN5-QURC8moub7zAeMr63AhCh8Y5959fkqHOLRacJZ6u1WGoSLoyLOjEnZUE");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of an abstract paint splash" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmnMntSkcfrsX8mSDse3SrjVTvt21Os-O0-XuE_FPVjyF-QQik9YeIvqx28144kJ-snU9FrHjsrseOMu474WvOICJAV84WVZRKt2SQLvLbkA7XmFZzyq2aapV5VwcciV7HTyqELsEamYZtwfROhU8hkUpZpvw3t8n8HP7hR_R1a1Dl_aNUqsKJIdrZY4x5gzVEqkRHvO9OXitHgl_yawXQUto_laC_X16t-tuvVpyjEnXBJi5HpqFlV9xEyb0Z0R0ln8e0Xdv0dSM");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a simple coffee cup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCnfcY83EVuES7Ab5lH3HXpO9NjsuFYQa-oBaurpeqy0oAqZlbU0hjv1GeXFR7xt4QtWW-gaADYBlPd-zoCt4GTnftmATajBjsab5T82i48YXzTTM8fe3Iu-hn92vM582eMOpOom2DwuwtHUuyXLEcDoHssj3WvQyYEq2toSj7z6yNwdTPn-ypJ6eCEpmYzzmw50kNlDZA_53Go5977taEohKOMM_TZ7HFd9t5lChmX7ioX8WBC7WBl37YtrlpN8MCbnwKNSd_uxkA");'></div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" data-alt="AI-generated favicon of a glowing letter 'A'" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUO5XcPrqZzkcgVlSRD1Nql8CH6e7Cb085S-nCYR7jdYYlq20ftnqAvhFtNKEUbGCc_9J_4J90jlNTZIrxP-A222Zoo8MIH4z94EKueBHokFnMoKY2OzMsD_clioxWLYBQYC2f710M5n7wywakW24R8E23hxRS4xyCkuJmqb5FL4MIfu7FS_6MIuWUvllNwyQruD7YsUw9uwU5uANjDSDR5CwtVfJmugWHG_kjtQEpaesGtLzk8nrcwKvqFYycN7T9IOxikLfzaFc");'></div>
-</div>
-</div>
-</section>
-<section class="flex flex-col gap-10 px-4 py-10 @container">
-<div class="flex flex-col gap-4">
-<h1 class="text-background-dark tracking-light text-[32px] font-bold leading-tight @[480px]:text-4xl max-w-[720px]">Why Choose Us?</h1>
-<p class="text-slate-600 text-base font-normal leading-normal max-w-[720px]">Discover the advantages of using our AI to create your brand's perfect favicon.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-0">
-<div class="flex flex-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 flex-col">
-<div class="text-primary"><span class="material-symbols-outlined">auto_awesome</span></div>
-<div class="flex flex-col gap-1">
-<h2 class="text-background-dark text-base font-bold leading-tight">Unlimited Styles</h2>
-<p class="text-slate-600 text-sm font-normal leading-normal">Explore endless creative possibilities with our advanced AI.</p>
-</div>
-</div>
-<div class="flex flex-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 flex-col">
-<div class="text-primary"><span class="material-symbols-outlined">photo_size_select_large</span></div>
-<div class="flex flex-col gap-1">
-<h2 class="text-background-dark text-base font-bold leading-tight">High-Resolution</h2>
-<p class="text-slate-600 text-sm font-normal leading-normal">Get crisp, clear favicons ready for any device or screen.</p>
-</div>
-</div>
-<div class="flex flex-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 flex-col">
-<div class="text-primary"><span class="material-symbols-outlined">download</span></div>
-<div class="flex flex-col gap-1">
-<h2 class="text-background-dark text-base font-bold leading-tight">Instant Download</h2>
-<p class="text-slate-600 text-sm font-normal leading-normal">Your favicon is ready in seconds, with no waiting time.</p>
-</div>
-</div>
-<div class="flex flex-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 flex-col">
-<div class="text-primary"><span class="material-symbols-outlined">memory</span></div>
-<div class="flex flex-col gap-1">
-<h2 class="text-background-dark text-base font-bold leading-tight">AI-Powered Creativity</h2>
-<p class="text-slate-600 text-sm font-normal leading-normal">Leverage the power of AI to generate truly unique designs.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="flex flex-col gap-10 px-4 py-10">
-<div class="flex flex-col gap-4 text-center items-center">
-<h2 class="text-background-dark text-4xl font-bold leading-tight">Loved by Creators Everywhere</h2>
-<p class="text-slate-600 text-base font-normal leading-normal max-w-2xl">See what our users are saying about the speed, quality, and simplicity of AI Favicon Generator.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-<div class="flex flex-col p-6 rounded-lg border border-slate-200 bg-white gap-4">
-<p class="text-slate-600 text-base font-normal leading-relaxed">"I'm not a designer, but AI Favicon Generator made me feel like one. I got a professional-looking favicon in less than a minute. So easy to use!"</p>
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAggRMIeUI85NP4VyS35gjdZ-oJL-iz0soUv8-prNQJ0cr52Dy7HoVAEnMi1EElyulhoUTPK4NCJWLewKwwtR6fPcyfqaOwn_cRLMHYzAFRUtLRv2eRTfSQZ4pGsVpgsKofqiXqslckmPRaKALu24tUZ-ecv-8LtYYDi6AO05yw_V2n-BKNhjyG1coDSYssPvXf7YZEIBC1_-W3mYRR5rZPX-bPh1ACJcs-ajvkh2XrXD1FVIkSNi7GjCZmMkOEtq3v6Y4_4VDiyHc")'></div>
-<div class="flex flex-col">
-<p class="text-sm font-bold text-background-dark">Sarah L.</p>
-<p class="text-xs text-slate-500">Marketing Manager</p>
-</div>
-</div>
-</div>
-<div class="flex flex-col p-6 rounded-lg border border-slate-200 bg-white gap-4">
-<p class="text-slate-600 text-base font-normal leading-relaxed">"The quality of the generated favicons is outstanding. I was able to download high-resolution SVGs that look sharp on any screen. Highly recommended."</p>
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDT2Jgf2eT7aNkWD4kuQ69qrz9eO_4R8Vu0_1n1mO3pegb-MnJTiBvW05aLkbRB-i4re_xjoLjPRODqdkDIxnJ-aSaSSQ54XuwCz_z39jUatRcldewiY8nQme8wKhargTLjteVck_n3qmkZwa3rzLLT5d1Ey--nwOG_aPeVhj875Qfl7YuTlLPDAzZs2kbVo-JeYjpk8DlRZo5O-AF4-6lv6XIQe7Q317V9e875QA-Mfau-AaSZuEYG7FBSR1bRHiBgWfEkRd99HW4")'></div>
-<div class="flex flex-col">
-<p class="text-sm font-bold text-background-dark">Mike R.</p>
-<p class="text-xs text-slate-500">Indie Developer</p>
-</div>
-</div>
-</div>
-<div class="flex flex-col p-6 rounded-lg border border-slate-200 bg-white gap-4">
-<p class="text-slate-600 text-base font-normal leading-relaxed">"This tool is a huge time-saver. What used to take me hours of fiddling in design software now takes seconds. The AI suggestions are brilliant."</p>
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5LeIZ0nsbl5twbwwgXZQLpzHtNoRDVbNIQBa78ogWPF0rioYtBFianVnzJ3prEf9JYI-kf_nUExKeQ-tQpUxTn-jGQPyMFFQJfh9iyzuyc7ROt_qrrNAtgTTq5KR9tjQtGzcYyJbFEU5XwwT3qAuCviCbo2c6cRnjYCTSNkH7QjxbWWCd6gF7gtRWiMs243MPQBLqfTK9L5gZ_2aJ3OFnzz_lsLCrgZ6AyKSqSNQ19DxS4OTTTAdYCd8a3M1CXYKw34QpqOwmmvQ")'></div>
-<div class="flex flex-col">
-<p class="text-sm font-bold text-background-dark">Jenna T.</p>
-<p class="text-xs text-slate-500">Startup Founder</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="flex flex-col gap-10 px-4 py-10">
-<div class="flex flex-col gap-4 text-center items-center">
-<h2 class="text-background-dark text-4xl font-bold leading-tight">Find the Right Plan</h2>
-<p class="text-slate-600 text-base font-normal leading-normal max-w-2xl">Choose a plan that fits your needs. Start for free and upgrade anytime for more features and higher limits.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<div class="flex flex-col p-6 rounded-lg border border-slate-200 bg-white">
-<h3 class="text-lg font-bold text-background-dark">Free</h3>
-<p class="text-4xl font-bold text-background-dark mt-4">$0 <span class="text-base font-normal text-slate-500">/ month</span></p>
-<p class="text-sm text-slate-500 mt-2 h-10">For personal projects and exploration.</p>
-<ul class="space-y-4 mt-6 text-sm text-slate-700">
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> 10 generations per month</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> Standard resolution</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> Personal use license</li>
-</ul>
-<button class="mt-8 w-full text-center rounded-lg h-10 px-4 bg-slate-100 text-background-dark font-bold text-sm hover:bg-slate-200 transition-colors">Get Started</button>
-</div>
-<div class="flex flex-col p-6 rounded-lg border-2 border-primary bg-primary/5 relative">
-<span class="absolute top-0 right-6 -mt-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Most Popular</span>
-<h3 class="text-lg font-bold text-background-dark">Pro</h3>
-<p class="text-4xl font-bold text-background-dark mt-4">$10 <span class="text-base font-normal text-slate-500">/ month</span></p>
-<p class="text-sm text-slate-500 mt-2 h-10">Perfect for freelancers and small businesses.</p>
-<ul class="space-y-4 mt-6 text-sm text-slate-700">
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Unlimited generations</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> High resolution (SVG, PNG)</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Commercial use license</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Priority support</li>
-</ul>
-<button class="mt-8 w-full text-center rounded-lg h-10 px-4 bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors">Choose Pro</button>
-</div>
-<div class="flex flex-col p-6 rounded-lg border border-slate-200 bg-white">
-<h3 class="text-lg font-bold text-background-dark">Business</h3>
-<p class="text-4xl font-bold text-background-dark mt-4">$25 <span class="text-base font-normal text-slate-500">/ month</span></p>
-<p class="text-sm text-slate-500 mt-2 h-10">For agencies and larger teams.</p>
-<ul class="space-y-4 mt-6 text-sm text-slate-700">
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> Everything in Pro</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> Team access (3 seats)</li>
-<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span> API access</li>
-</ul>
-<button class="mt-8 w-full text-center rounded-lg h-10 px-4 bg-slate-100 text-background-dark font-bold text-sm hover:bg-slate-200 transition-colors">Contact Us</button>
-</div>
-</div>
-<div class="mt-12 flex justify-center">
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
-<span class="truncate">Get Started Now</span>
+<div class="rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 p-6 flex flex-col gap-4 md:col-span-2">
+<h3 class="text-lg font-bold dark:text-white">Bulk Domain Check</h3>
+<p class="text-sm text-neutral-gray dark:text-gray-400">Enter up to 10 domains, one per line.</p>
+<textarea class="form-textarea w-full h-24 rounded-lg bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 focus:ring-primary focus:border-primary text-sm" placeholder="example.com
+anotherdomain.net
+..."></textarea>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] self-start">
+<span class="truncate">Check Availability</span>
 </button>
 </div>
-</section>
-<section class="flex flex-col gap-10 px-4 py-10">
-<div class="flex flex-col gap-4 text-center items-center">
-<h2 class="text-background-dark text-4xl font-bold leading-tight">Frequently Asked Questions</h2>
-<p class="text-slate-600 text-base font-normal leading-normal max-w-2xl">Have questions? We've got answers. If you can't find what you're looking for, feel free to contact us.</p>
 </div>
-<div class="max-w-3xl mx-auto w-full space-y-4">
-<details class="group border-b border-slate-200 pb-4" open="">
-<summary class="flex items-center justify-between cursor-pointer list-none">
-<h3 class="text-lg font-medium text-background-dark">How does the AI favicon generator work?</h3>
-<span class="material-symbols-outlined text-slate-500 transition-transform duration-300 group-open:rotate-180">expand_more</span>
-</summary>
-<p class="mt-4 text-slate-600">Our AI uses advanced machine learning models to interpret your text description and generate a unique favicon design. You simply type in what you're looking for—like "a minimalist mountain logo"—and the AI creates several options for you to choose from.</p>
-</details>
-<details class="group border-b border-slate-200 pb-4">
-<summary class="flex items-center justify-between cursor-pointer list-none">
-<h3 class="text-lg font-medium text-background-dark">What file formats can I download?</h3>
-<span class="material-symbols-outlined text-slate-500 transition-transform duration-300 group-open:rotate-180">expand_more</span>
-</summary>
-<p class="mt-4 text-slate-600">Depending on your plan, you can download favicons in various formats, including PNG (in multiple sizes like 16x16, 32x32, etc.) and high-resolution SVG. Our Pro and Business plans offer SVG downloads for crisp, scalable icons.</p>
-</details>
-<details class="group border-b border-slate-200 pb-4">
-<summary class="flex items-center justify-between cursor-pointer list-none">
-<h3 class="text-lg font-medium text-background-dark">Can I use the favicons for commercial projects?</h3>
-<span class="material-symbols-outlined text-slate-500 transition-transform duration-300 group-open:rotate-180">expand_more</span>
-</summary>
-<p class="mt-4 text-slate-600">Yes! Favicons generated under our Pro and Business plans come with a full commercial license, allowing you to use them for any business or client project without attribution.</p>
-</details>
-<details class="group border-b border-slate-200 pb-4">
-<summary class="flex items-center justify-between cursor-pointer list-none">
-<h3 class="text-lg font-medium text-background-dark">What if I'm not happy with the generated favicons?</h3>
-<span class="material-symbols-outlined text-slate-500 transition-transform duration-300 group-open:rotate-180">expand_more</span>
-</summary>
-<p class="mt-4 text-slate-600">You can generate multiple sets of favicons by tweaking your text prompt. Our free plan allows for 10 generations per month, while paid plans offer unlimited generations, so you can keep trying until you find the perfect design.</p>
-</details>
-<details class="group border-b border-slate-200 pb-4">
-<summary class="flex items-center justify-between cursor-pointer list-none">
-<h3 class="text-lg font-medium text-background-dark">Do I need any design skills to use this tool?</h3>
-<span class="material-symbols-outlined text-slate-500 transition-transform duration-300 group-open:rotate-180">expand_more</span>
-</summary>
-<p class="mt-4 text-slate-600">Not at all! Our tool is designed for everyone, regardless of their design experience. If you can describe what you want, our AI can create it for you. It's the simplest way to get a professional favicon.</p>
-</details>
+<div class="rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 p-6 flex flex-col gap-4">
+<h2 class="text-xl font-bold dark:text-white">Results for "example"</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+<p class="font-medium flex-1 dark:text-white">example.com</p>
+<span class="inline-flex items-center justify-center rounded-full bg-error-red/20 px-2.5 py-0.5 text-sm font-semibold text-error-red">Taken</span>
 </div>
-</section>
-</main>
-<footer class="mt-16 border-t border-slate-200 py-8 px-4">
-<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+<p class="font-medium flex-1 dark:text-white">example.net</p>
+<span class="inline-flex items-center justify-center rounded-full bg-success-green/20 px-2.5 py-0.5 text-sm font-semibold text-success-green">Available</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+<p class="font-medium flex-1 dark:text-white">example.org</p>
+<span class="inline-flex items-center justify-center rounded-full bg-error-red/20 px-2.5 py-0.5 text-sm font-semibold text-error-red">Taken</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+<p class="font-medium flex-1 dark:text-white">example.ai</p>
+<span class="inline-flex items-center justify-center rounded-full bg-success-green/20 px-2.5 py-0.5 text-sm font-semibold text-success-green">Available</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50">
+<p class="font-medium flex-1 dark:text-white">example.dev</p>
+<span class="inline-flex items-center justify-center rounded-full bg-success-green/20 px-2.5 py-0.5 text-sm font-semibold text-success-green">Available</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 flex flex-col">
+<div class="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/20">
+<div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
+<p class="text-xl md:text-2xl font-bold leading-tight dark:text-white">example.com</p>
+<span class="inline-flex items-center justify-center rounded-full bg-error-red/20 px-3 py-1 text-sm font-bold text-error-red">Registered</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-base text-neutral-gray dark:text-gray-400">Registrar: NameCheap, Inc.</span>
+<span class="material-symbols-outlined text-neutral-gray dark:text-gray-400">expand_more</span>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 p-6 hidden">
+<h3 class="text-lg font-semibold mb-4 dark:text-white">WHOIS Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-base">
+<div class="flex flex-col"><span class="text-sm text-neutral-gray dark:text-gray-400">Creation Date</span><span class="font-medium dark:text-white">2001-08-15T14:30:00Z</span></div>
+<div class="flex flex-col"><span class="text-sm text-neutral-gray dark:text-gray-400">Expiration Date</span><span class="font-medium dark:text-white">2025-08-15T14:30:00Z</span></div>
+<div class="flex flex-col"><span class="text-sm text-neutral-gray dark:text-gray-400">Registrar</span><span class="font-medium dark:text-white">NameCheap, Inc.</span></div>
+<div class="flex flex-col"><span class="text-sm text-neutral-gray dark:text-gray-400">Domain Status</span><span class="font-medium dark:text-white">clientTransferProhibited</span></div>
+<div class="flex flex-col md:col-span-2"><span class="text-sm text-neutral-gray dark:text-gray-400">Name Servers</span>
+<ul class="list-disc list-inside font-medium dark:text-white">
+<li>dns1.namecheaphosting.com</li>
+<li>dns2.namecheaphosting.com</li>
+</ul>
+</div>
+</div>
+<button class="mt-6 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 dark:bg-gray-700 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-200 dark:hover:bg-gray-600">
+<span class="truncate">View WHOIS History</span>
+</button>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 p-6 bg-gray-50 dark:bg-gray-800/50">
+<h3 class="text-lg font-semibold mb-4 dark:text-white">Domain Investment Insights</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="flex flex-col gap-4 p-4 rounded-lg bg-white dark:bg-gray-700/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">history</span>
+<p class="font-bold dark:text-white">Domain Age</p>
+</div>
+<p class="text-sm text-neutral-gray dark:text-gray-300">Registered since Aug 2001 (22+ years old)</p>
+</div>
+<div class="flex flex-col gap-4 p-4 rounded-lg bg-white dark:bg-gray-700/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">event_repeat</span>
+<p class="font-bold dark:text-white">Expiry &amp; History</p>
+</div>
+<p class="text-sm text-neutral-gray dark:text-gray-300">Expires Aug 2025. Multiple registrar changes detected, suggesting past trading.</p>
+</div>
+<div class="flex flex-col gap-4 p-4 rounded-lg bg-white dark:bg-gray-700/50 lg:col-span-3 lg:row-start-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">insights</span>
+<p class="font-bold dark:text-white">Potential Value</p>
+</div>
+<p class="text-sm text-neutral-gray dark:text-gray-300">Assessment: <span class="font-semibold text-gray-800 dark:text-white">High Potential</span>. This is a short, memorable .com domain with strong keyword relevance. A good long-term hold.</p>
+</div>
+<div class="flex flex-col gap-4 p-4 rounded-lg bg-white dark:bg-gray-700/50 lg:col-span-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">feed</span>
+<p class="font-bold dark:text-white">Market Trends</p>
+</div>
+<p class="text-sm text-neutral-gray dark:text-gray-300">The keyword 'example' is consistently used in tech and business, indicating stable long-term value.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 flex flex-col">
+<div class="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div class="flex flex-col items-start gap-2">
+<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+<p class="text-xl md:text-2xl font-bold leading-tight dark:text-white">example.net</p>
+<span class="inline-flex items-center justify-center rounded-full bg-success-green/20 px-3 py-1 text-sm font-bold text-success-green">Available</span>
+</div>
+<p class="text-base text-neutral-gray dark:text-gray-400">Lowest price found. Grab it before it's gone!</p>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
+<span class="text-2xl font-bold text-primary">$10.99/year</span>
+<a class="flex w-full md:w-auto min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]" href="#">
+<span class="truncate">Go to Registrar</span>
+<span class="material-symbols-outlined text-xl">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 px-6 py-4">
+<div class="space-y-3 hidden">
+<div class="flex items-center justify-between gap-4 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<div class="flex items-center gap-3"><img alt="Registrar 1 Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq8EFDsufkK7KUx7C6v9rLJIehuT5Zuar_FzT_e0dwulYqsiVdCbA8bS4JsU5sulH9GPMI67ZCfwL0eE6dzfkB8kjJwTB1rYeZVQ68yF6B5lhp7kGxmxtHEy0Bx2jP1s7izOrKw2AAm6dJ_OmkQhz5LE_y4SvKjYIsY0C9C1MUuoAEidmS-_7z27ITbDCZYOFtEFWMgXZZkAmz9os0Ohevsv3cYjN62mWan4Hox58HSE4yPtBSp-aFZeiDyyV66livQcf7MZd5oAk"/><span class="font-medium dark:text-white">Registrar A</span></div>
+<div class="flex items-center gap-4"><span class="text-lg font-bold text-primary">$12.99/year</span><a class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" href="#"><span class="truncate">Register</span><span class="material-symbols-outlined text-base">arrow_forward</span></a></div>
+</div>
+<div class="flex items-center justify-between gap-4 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<div class="flex items-center gap-3"><img alt="Registrar 2 Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIHm-hr7Byvqj0_ebmt7MTa0noXQe9VZ7I_0BUaE2vsh2yxMmYuuSGYeWXV3egPA_EkaHvuNhoHKRSyCG4XZQlSI8TaabQU7sGnBS9UO5VHqB8htnIcADozRIM2LyYBMP7Z2C7fIbyx158ZnU69UfudlYrnH4EbH4zWb4VKkYD4TpmN8_rCkNbUBKWtveoq6PxDVb4j44ZQo5HjwDUI2VeQeC-jMfSE29xhvqyx5EjkM08nb_0kr7ezotY9jXjR_T1qR6gJJNOLds"/><span class="font-medium dark:text-white">Registrar B</span></div>
+<div class="flex items-center gap-4"><span class="text-lg font-bold text-primary">$10.99/year</span><a class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" href="#"><span class="truncate">Register</span><span class="material-symbols-outlined text-base">arrow_forward</span></a></div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<button class="flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+<span class="material-symbols-outlined">expand_more</span>
+<span>Compare 10+ Registrars</span>
+</button>
+<div class="flex items-center gap-3 p-2 rounded-lg bg-gray-100 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 text-base">verified_user</span>
+<span class="text-xs font-medium text-neutral-gray dark:text-gray-300">数据安全</span>
+<span class="text-gray-300 dark:text-gray-600">|</span>
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 text-base">lock</span>
+<span class="text-xs font-medium text-neutral-gray dark:text-gray-300">可靠服务</span>
+<span class="text-gray-300 dark:text-gray-600">|</span>
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 text-base">security</span>
+<span class="text-xs font-medium text-neutral-gray dark:text-gray-300">隐私保护</span>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 p-6 bg-green-50 dark:bg-green-900/20">
+<h3 class="text-lg font-semibold mb-4 text-green-800 dark:text-green-300">Domain Investment Insights</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 mt-1">rocket_launch</span>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-300">Early Bird Opportunity</h4>
+<p class="text-sm text-green-700 dark:text-green-400">Secure a strong digital asset before its value is widely recognized.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 mt-1">trending_up</span>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-300">Keyword Trend Analysis</h4>
+<p class="text-sm text-green-700 dark:text-green-400">Keywords show rising search interest in tech sectors.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 mt-1">auto_awesome</span>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-300">Brandability Score</h4>
+<p class="text-sm text-green-700 dark:text-green-400">High. The name is short, memorable, and easy to pronounce.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 mt-1">sell</span>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-300">Similar Premium Sales</h4>
+<p class="text-sm text-green-700 dark:text-green-400">Similar .net domains have seen strong aftermarket sales recently.</p>
+</div>
+</div>
+<div class="md:col-span-2 flex items-start gap-3 mt-2 p-3 rounded-lg bg-green-100/50 dark:bg-green-900/30">
+<span class="material-symbols-outlined text-green-600 dark:text-green-400 mt-1">show_chart</span>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-300">Future Value Potential</h4>
+<p class="text-sm text-green-700 dark:text-green-400">This domain has strong potential for future growth, especially for a network service, tech startup, or online platform.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-5 pt-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-2">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] dark:text-white">AI-Powered Alternatives</h2>
+<div class="flex items-center gap-4 flex-wrap">
 <div class="flex items-center gap-2">
-<div class="size-5 text-primary">
-<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"></path></svg>
+<label class="text-sm font-medium text-neutral-gray dark:text-gray-400" for="category">Category:</label>
+<select class="form-select bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-primary focus:border-primary" id="category">
+<option>Creative Names</option>
+<option>Short &amp; Catchy</option>
+<option>Industry-Specific</option>
+</select>
 </div>
-<span class="text-sm text-slate-500">© 2024 AI Favicon. All rights reserved.</span>
+<div class="flex items-center gap-2">
+<label class="text-sm font-medium text-neutral-gray dark:text-gray-400" for="sort">Sort by:</label>
+<select class="form-select bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-primary focus:border-primary" id="sort">
+<option>Relevance</option>
+<option>Price</option>
+<option>Length</option>
+</select>
 </div>
-<div class="flex items-center gap-6 text-sm text-slate-500">
-<a class="hover:text-primary" href="#">Terms of Service</a>
-<a class="hover:text-primary" href="#">Privacy Policy</a>
-<a class="hover:text-primary" href="#">Contact</a>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-5 shadow-md border border-gray-200 dark:border-gray-700 transition-all hover:shadow-lg hover:border-primary/50">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<p class="text-lg font-bold leading-tight dark:text-white">exampleco.com</p>
+<div class="flex items-center gap-2 text-sm text-neutral-gray dark:text-gray-400 mt-1">
+<span class="inline-flex items-center rounded-full bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 text-xs font-medium text-purple-700 dark:text-purple-300">Creative</span>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 dark:bg-gray-700 text-neutral-gray dark:text-gray-400 hover:text-primary dark:hover:text-primary"><span class="material-symbols-outlined text-xl">favorite_border</span></button>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full pt-4 border-t border-gray-200 dark:border-gray-700/50">
+<span class="text-lg font-bold text-primary">$12.99/year</span>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]"><span class="truncate">Go to Registrar</span><span class="material-symbols-outlined text-base">open_in_new</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-5 shadow-md border border-gray-200 dark:border-gray-700 transition-all hover:shadow-lg hover:border-primary/50">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<p class="text-lg font-bold leading-tight dark:text-white">myexample.app</p>
+<div class="flex items-center gap-2 text-sm text-neutral-gray dark:text-gray-400 mt-1">
+<span class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">Short &amp; Catchy</span>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 dark:bg-gray-700 text-neutral-gray dark:text-gray-400 hover:text-primary dark:hover:text-primary"><span class="material-symbols-outlined text-xl">favorite_border</span></button>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full pt-4 border-t border-gray-200 dark:border-gray-700/50">
+<span class="text-lg font-bold text-primary">$14.99/year</span>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]"><span class="truncate">Go to Registrar</span><span class="material-symbols-outlined text-base">open_in_new</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-5 shadow-md border border-gray-200 dark:border-gray-700 transition-all hover:shadow-lg hover:border-primary/50">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<p class="text-lg font-bold leading-tight dark:text-white">example.tech</p>
+<div class="flex items-center gap-2 text-sm text-neutral-gray dark:text-gray-400 mt-1">
+<span class="inline-flex items-center rounded-full bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">Industry-Specific</span>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 dark:bg-gray-700 text-neutral-gray dark:text-gray-400 hover:text-primary dark:hover:text-primary"><span class="material-symbols-outlined text-xl">favorite_border</span></button>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full pt-4 border-t border-gray-200 dark:border-gray-700/50">
+<span class="text-lg font-bold text-primary">$8.99/year</span>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]"><span class="truncate">Go to Registrar</span><span class="material-symbols-outlined text-base">open_in_new</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-5 shadow-md border border-gray-200 dark:border-gray-700 transition-all hover:shadow-lg hover:border-primary/50">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<p class="text-lg font-bold leading-tight dark:text-white">examplestudio.io</p>
+<div class="flex items-center gap-2 text-sm text-neutral-gray dark:text-gray-400 mt-1">
+<span class="inline-flex items-center rounded-full bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 text-xs font-medium text-purple-700 dark:text-purple-300">Creative</span>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-lg bg-gray-100 dark:bg-gray-700 text-neutral-gray dark:text-gray-400 hover:text-primary dark:hover:text-primary"><span class="material-symbols-outlined text-xl">favorite_border</span></button>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full pt-4 border-t border-gray-200 dark:border-gray-700/50">
+<span class="text-lg font-bold text-primary">$29.99/year</span>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]"><span class="truncate">Go to Registrar</span><span class="material-symbols-outlined text-base">open_in_new</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-8 pt-8">
+<div class="flex flex-col gap-5 pt-4">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] dark:text-white text-center">常见问题解答</h2>
+<div class="space-y-3">
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>什么是域名？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">域名是网站在互联网上的地址，例如 `example.com`。它使用户能够轻松访问网站，而无需记住复杂的IP地址。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>域名查询工具如何工作？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">我们的工具会连接到全球域名注册数据库（WHOIS），实时检查您输入的域名是否已被注册。如果可用，我们会显示价格信息；如果已注册，我们会提供WHOIS数据和投资洞察。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>AI域名推荐是怎样生成的？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">我们的AI算法会分析您的关键词，结合行业趋势、品牌化潜力以及域名可用性，生成一系列有创意且相关的域名建议，帮助您发现完美的域名。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>为什么我需要了解WHOIS信息？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">WHOIS信息提供了已注册域名的所有权和注册详情，包括创建日期、到期日期和注册商。这对于域名交易、研究竞争对手或联系域名所有者非常有用。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>我可以在这里注册域名吗？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">我们是一个域名查询和分析平台，不直接提供注册服务。但我们会为您比较多个顶级注册商的价格，并提供链接，帮助您以最优惠的价格完成注册。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>域名注册价格是如何确定的？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">价格由多种因素决定，包括顶级域名（.com, .net, .ai等）、注册商的定价策略以及首年促销活动。我们的工具会聚合这些信息，让您轻松比价。</p>
+</details>
+<details class="group rounded-xl bg-white dark:bg-gray-800 p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+<summary class="flex items-center justify-between cursor-pointer font-bold dark:text-white list-none">
+<span>域名投资洞察有什么用？</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-neutral-gray dark:text-gray-400 mt-4 text-sm">这些洞察基于域名年龄、关键词价值、品牌潜力等数据，为域名投资者或希望了解其数字资产长期价值的用户提供参考。它帮助您评估一个域名的潜在市场价值。</p>
+</details>
+</div>
+</div>
+<div class="flex flex-col gap-5 pt-8">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] dark:text-white text-center">用户心声</h2>
+<div class="relative w-full">
+<div class="overflow-hidden">
+<div class="flex transition-transform duration-300 ease-in-out">
+<div class="w-full flex-shrink-0 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-6 shadow-md border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-4"><img alt="User avatar" class="size-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgVf8cb8_ZQm2bOyPFYO_MIQTpG8rhEqmUcH-4zm6CMDwbUAxo8qqZf4UafXUIj5U8F0JA1ccJMjM7WcS5pZOvyRolDqdFeKH13mfcnffABAtKlIcoZIETGK9CaNjGaJ3mc05WLnoKIaNEzykfBLm9KdUozJd7QnWa5LiZAl4KNNKK9__CdGQIvH2eNBBNzOgsO9ywaZ8r8Cbx434uOSkC6tmqknHLwQw7YFYUtCXhbBxtYVd5ISjT1T7nOf0JIsHfqvMNg6RvYBg"/>
+<div class="flex-1">
+<p class="font-bold text-sm dark:text-white">张先生</p>
+<p class="text-xs text-neutral-gray dark:text-gray-400">创业者</p>
+</div>
+</div>
+<blockquote class="text-neutral-gray dark:text-gray-300 text-sm italic">"AI推荐功能非常精准！几分钟内就为我的初创公司找到了完美的域名。投资洞察分析是一个巨大的惊喜和加分项。"</blockquote>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-6 shadow-md border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-4"><img alt="User avatar" class="size-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjZMuSGDnBsBDhdPjVHY9KyM79nkLlwcqJvaaNBBocKnrNpnCjop_8KzUO2kh43jo1IuGYR6__birNQsqncMU1AsTNkXVuNxS-G31dWfl7pQQ13FzKSmFEHLj6mdKWbbQnM2YIihdGfJFR9X20LKFlJJ8yXsyHikxi6ZUH-CS-LjInJIq-FR2sjAgUCJkrY5g2onM8lXugw8lnjPgLNs_DrAJu5ALfxlwfVnOqGBXlL0Hj_ptPtU7yUspbMYpeeFA5Nh6K5ozUnc"/>
+<div class="flex-1">
+<p class="font-bold text-sm dark:text-white">李女士</p>
+<p class="text-xs text-neutral-gray dark:text-gray-400">品牌经理</p>
+</div>
+</div>
+<blockquote class="text-neutral-gray dark:text-gray-300 text-sm italic">"一个功能极其全面的工具。我现在所有的域名研究都用它。价格比较功能为我节省了很多费用，强烈推荐！"</blockquote>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-gray-800 p-6 shadow-md border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-4"><img alt="User avatar" class="size-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnPw4AljhQnPBiNCPyFXDqyQwtr0yYYLDNRvmH8iQoxnLeztkPZNOOv_pZkSuTchA-j-OXpPGmlBN9Y-J09FjAPPQELvjQF3HZWN3S9ukp814m50ZP-Z-LXl8XhvuVYouKbA3WU9DWyDFreYG4-_-V0Kw_dTdV2YxOm2NB2Hyh3ummOR-HBuPLaFzIan_O8sOBZXsz0GE2j-hAFG_O-0Op11v3XU4L4VDz9qfSE6HEkD_to9WLSNrnvs4FTlOyTwZMGEo5wypOo_Y"/>
+<div class="flex-1">
+<p class="font-bold text-sm dark:text-white">王先生</p>
+<p class="text-xs text-neutral-gray dark:text-gray-400">独立开发者</p>
+</div>
+</div>
+<blockquote class="text-neutral-gray dark:text-gray-300 text-sm italic">"界面干净，功能强大。它是我检查域名可用性和获取新灵感的首选工具。数据详实，响应迅速。"</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute inset-y-0 left-0 flex items-center">
+<button class="bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 p-2 rounded-full shadow-md -ml-4">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+<div class="absolute inset-y-0 right-0 flex items-center">
+<button class="bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 p-2 rounded-full shadow-md -mr-4">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex justify-center gap-2 pt-4">
+<button class="w-2.5 h-2.5 rounded-full bg-primary"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-primary/50"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-primary/50"></button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-xl bg-white dark:bg-gray-800 shadow-md border border-gray-200 dark:border-gray-700 mt-8">
+<div class="flex items-start gap-4 text-center sm:text-left">
+<span class="material-symbols-outlined text-primary text-3xl mt-1 hidden sm:block">model_training</span>
+<div>
+<h3 class="text-lg font-bold dark:text-white">我们的专业领域</h3>
+<p class="text-sm text-neutral-gray dark:text-gray-400 mt-1">本平台致力于利用先进的AI技术和全面的数据分析，为用户提供最精准的域名查询结果、富有创意的域名建议和富有洞察力的投资分析。我们的团队由域名行业专家和数据科学家组成，确保为您提供可靠、专业的服务。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full bg-gray-900 dark:bg-black text-gray-300">
+<div class="max-w-5xl mx-auto py-10 px-4">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+<div class="col-span-2 md:col-span-2">
+<div class="flex items-center gap-3 mb-3">
+<div class="size-7 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white">DomainFinder AI</h3>
+</div>
+<p class="text-sm text-gray-400">您的智能域名伙伴</p>
+</div>
+<div>
+<h4 class="font-bold mb-4 text-white">导航</h4>
+<ul class="space-y-2">
+<li><a class="text-sm text-gray-400 hover:text-white" href="#">关于我们</a></li>
+<li><a class="text-sm text-gray-400 hover:text-white" href="#">联系我们</a></li>
+<li><a class="text-sm text-gray-400 hover:text-white" href="#">帮助中心</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4 text-white">法律</h4>
+<ul class="space-y-2">
+<li><a class="text-sm text-gray-400 hover:text-white" href="#">隐私政策</a></li>
+<li><a class="text-sm text-gray-400 hover:text-white" href="#">服务条款</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4 text-white">关注我们</h4>
+<div class="flex space-x-4">
+<a class="text-gray-400 hover:text-white" href="#" title="WeChat">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12c0 4.52 2.953 8.393 7 9.59.047.003.094.007.143.007.256 0 .51-.097.703-.293l1.15-1.15c.37-.37.37-.97 0-1.34l-.744-.744c-.14-.14-.326-.22-.525-.22h-.003c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h.003c.198 0 .385-.08.525-.22l.744-.744c.37-.37.97-.37 1.34 0l1.15 1.15c.193.196.447.293.703.293.05 0 .096-.004.143-.007 4.047-1.197 7-5.07 7-9.59C22 6.486 17.514 2 12 2zM8.5 11c-.828 0-1.5.672-1.5 1.5S7.672 14 8.5 14s1.5-.672 1.5-1.5S9.328 11 8.5 11zm7 0c-.828 0-1.5.672-1.5 1.5S14.672 14 15.5 14s1.5-.672 1.5-1.5S16.328 11 15.5 11z"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-white" href="#" title="Weibo">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.25 12.26c0-4.55-3.7-8.25-8.25-8.25S3.75 7.71 3.75 12.26c0 4.1 3.02 7.5 6.95 8.13v-5.8h-2.1v-2.33h2.1V10.4c0-2.07 1.27-3.2 3.1-3.2.9 0 1.65.07 1.88.1v2l-1.18.01c-1.01 0-1.2.48-1.2 1.18v1.55h2.22l-.28 2.33h-1.94v5.8c3.93-.63 6.95-4.04 6.95-8.13z"></path></svg>
+</a>
+<a class="text-gray-400 hover:text-white" href="#" title="LinkedIn">
+<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11 5H5v10h3V8zm-1.5-2.25A1.75 1.75 0 0 0 4.75 4a1.75 1.75 0 0 0 0 3.5 1.75 1.75 0 0 0 1.75-1.75A1.75 1.75 0 0 0 6.5 5.75zM19 18h-2.9v-4.53c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36V18h-2.9V8h2.78v1.28h.04c.39-.73 1.33-1.5 2.74-1.5 2.93 0 3.47 1.93 3.47 4.44V18z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 pt-6 mt-4 flex flex-col sm:flex-row justify-between items-center text-center">
+<p class="text-sm text-gray-400">© 2024 DomainFinder AI. All rights reserved.</p>
+<div class="mt-4 sm:mt-0">
+<select class="form-select bg-gray-800 border-gray-600 text-gray-300 rounded-lg text-sm focus:ring-primary focus:border-primary">
+<option>简体中文</option>
+<option>English</option>
+</select>
+</div>
 </div>
 </div>
 </footer>
 </div>
 </div>
-</div>
-</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const detailsElements = document.querySelectorAll('details');
+        detailsElements.forEach(details => {
+            details.addEventListener('toggle', function () {
+                if (this.open) {
+                    detailsElements.forEach(otherDetails => {
+                        if (otherDetails !== this) {
+                            otherDetails.removeAttribute('open');
+                        }
+                    });
+                }
+            });
+        });
+
+        const whoisCard = document.querySelector('.rounded-xl.bg-white.dark\\:bg-gray-800.shadow-lg.border.border-gray-200.dark\\:border-gray-700.flex.flex-col');
+        const whoisToggle = whoisCard.querySelector('.p-6.flex.flex-col.md\\:flex-row.items-start.md\\:items-center.justify-between.gap-4.cursor-pointer');
+        const whoisInfo = whoisCard.querySelector('.border-t.border-gray-200.dark\\:border-gray-700.p-6.hidden');
+
+        whoisToggle.addEventListener('click', () => {
+            whoisInfo.classList.toggle('hidden');
+        });
+    });
+</script>
 </body></html>
